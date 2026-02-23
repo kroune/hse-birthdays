@@ -8,7 +8,7 @@ import eu.vendeli.tgbot.types.User
 import eu.vendeli.tgbot.types.component.ProcessedUpdate
 import eu.vendeli.tgbot.types.component.getChat
 import io.github.kroune.bot.getInternalChatId
-import io.github.kroune.bot.guard.BotStartedGuard
+import io.github.kroune.bot.guard.InputHandlerGuard
 import io.github.kroune.bot.model.UserWrapper
 import io.github.kroune.bot.table.BirthdayChatAdditionalUsers
 import io.github.kroune.common.logging.Loggers
@@ -24,7 +24,7 @@ object DeleteUserChain {
     const val UserSelection = "deleteuser:user_selection"
 }
 
-@Guard(BotStartedGuard::class)
+@Guard(InputHandlerGuard::class)
 @InputHandler([DeleteUserChain.UserSelection])
 suspend fun handleDeleteUserSelection(update: ProcessedUpdate, user: User, bot: TelegramBot) {
     val text = update.text.trim()

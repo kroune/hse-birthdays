@@ -8,7 +8,7 @@ import eu.vendeli.tgbot.api.message.message
 import eu.vendeli.tgbot.types.User
 import eu.vendeli.tgbot.types.component.ProcessedUpdate
 import io.github.kroune.bot.getInternalChatId
-import io.github.kroune.bot.guard.BotStartedGuard
+import io.github.kroune.bot.guard.InputHandlerGuard
 import io.github.kroune.bot.ilike
 import io.github.kroune.bot.table.BirthdayChatTargetGroups
 import io.github.kroune.common.logging.Loggers
@@ -24,7 +24,7 @@ object GroupRegistrationChain {
     const val GroupName = "start:group_registration_group_name"
 }
 
-@Guard(BotStartedGuard::class)
+@Guard(InputHandlerGuard::class)
 @InputHandler([GroupRegistrationChain.GroupName])
 suspend fun handleGroupRegistrationGroupName(update: ProcessedUpdate, user: User, bot: TelegramBot) {
     val chat = update.origin.message!!.chat

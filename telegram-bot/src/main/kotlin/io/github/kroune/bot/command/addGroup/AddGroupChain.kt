@@ -7,7 +7,7 @@ import eu.vendeli.tgbot.api.message.message
 import eu.vendeli.tgbot.types.User
 import eu.vendeli.tgbot.types.component.ProcessedUpdate
 import io.github.kroune.bot.checkGroupExistence
-import io.github.kroune.bot.guard.BotStartedGuard
+import io.github.kroune.bot.guard.InputHandlerGuard
 import io.github.kroune.bot.scheduler.checkBirthdaysForNewGroup
 import io.github.kroune.bot.table.BirthdayChatTargetGroups
 import io.github.kroune.bot.table.BirthdayChats
@@ -24,7 +24,7 @@ object AddGroupChain {
     const val GroupName = "addgroup:group_name"
 }
 
-@Guard(BotStartedGuard::class)
+@Guard(InputHandlerGuard::class)
 @InputHandler([AddGroupChain.GroupName])
 suspend fun handleAddGroupGroupName(update: ProcessedUpdate, user: User, bot: TelegramBot) {
     val text = update.text.trim()

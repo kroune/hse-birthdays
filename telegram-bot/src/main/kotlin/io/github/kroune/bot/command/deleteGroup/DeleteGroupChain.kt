@@ -9,7 +9,7 @@ import eu.vendeli.tgbot.types.component.ProcessedUpdate
 import eu.vendeli.tgbot.types.component.getChat
 import io.github.kroune.bot.getInternalChatId
 import io.github.kroune.bot.getTargetGroups
-import io.github.kroune.bot.guard.BotStartedGuard
+import io.github.kroune.bot.guard.InputHandlerGuard
 import io.github.kroune.bot.table.BirthdayChatTargetGroups
 import io.github.kroune.common.logging.Loggers
 import org.jetbrains.exposed.v1.core.and
@@ -23,7 +23,7 @@ object DeleteGroupChain {
     const val GroupSelection = "deletegroup:group_selection"
 }
 
-@Guard(BotStartedGuard::class)
+@Guard(InputHandlerGuard::class)
 @InputHandler([DeleteGroupChain.GroupSelection])
 suspend fun handleDeleteGroupSelection(update: ProcessedUpdate, user: User, bot: TelegramBot) {
     val chat = update.getChat()
