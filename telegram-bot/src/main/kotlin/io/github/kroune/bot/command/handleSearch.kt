@@ -15,6 +15,7 @@ import eu.vendeli.tgbot.types.component.ProcessedUpdate
 import eu.vendeli.tgbot.types.component.getOrNull
 import io.github.kroune.bot.cache.TTLCache
 import io.github.kroune.bot.guard.BotStartedGuard
+import io.github.kroune.bot.guard.InputHandlerGuard
 import io.github.kroune.bot.scheduler.checkBirthdayForNewUser
 import io.github.kroune.bot.service.SearchResult
 import io.github.kroune.bot.service.SearchService
@@ -62,7 +63,7 @@ suspend fun handleAddUser(user: User, bot: TelegramBot, chat: Chat) {
     displaySearchMenu(chat.id, bot)
 }
 
-@Guard(BotStartedGuard::class)
+@Guard(InputHandlerGuard::class)
 @InputHandler([UserSearchState.FirstNameInput])
 suspend fun handleFirstNameInput(update: ProcessedUpdate, user: User, bot: TelegramBot) {
     val chatId = update.origin.message?.chat?.id ?: user.id
@@ -71,7 +72,7 @@ suspend fun handleFirstNameInput(update: ProcessedUpdate, user: User, bot: Teleg
     displaySearchMenu(chatId, bot)
 }
 
-@Guard(BotStartedGuard::class)
+@Guard(InputHandlerGuard::class)
 @InputHandler([UserSearchState.LastNameInput])
 suspend fun handleLastNameInput(update: ProcessedUpdate, user: User, bot: TelegramBot) {
     val chatId = update.origin.message?.chat?.id ?: user.id
@@ -80,7 +81,7 @@ suspend fun handleLastNameInput(update: ProcessedUpdate, user: User, bot: Telegr
     displaySearchMenu(chatId, bot)
 }
 
-@Guard(BotStartedGuard::class)
+@Guard(InputHandlerGuard::class)
 @InputHandler([UserSearchState.PatronymicInput])
 suspend fun handlePatronymicInput(update: ProcessedUpdate, user: User, bot: TelegramBot) {
     val chatId = update.origin.message?.chat?.id ?: user.id
@@ -89,7 +90,7 @@ suspend fun handlePatronymicInput(update: ProcessedUpdate, user: User, bot: Tele
     displaySearchMenu(chatId, bot)
 }
 
-@Guard(BotStartedGuard::class)
+@Guard(InputHandlerGuard::class)
 @InputHandler([UserSearchState.EmailInput])
 suspend fun handleEmailInput(update: ProcessedUpdate, user: User, bot: TelegramBot) {
     val chatId = update.origin.message?.chat?.id ?: user.id
@@ -98,7 +99,7 @@ suspend fun handleEmailInput(update: ProcessedUpdate, user: User, bot: TelegramB
     displaySearchMenu(chatId, bot)
 }
 
-@Guard(BotStartedGuard::class)
+@Guard(InputHandlerGuard::class)
 @InputHandler([UserSearchState.GroupNameInput])
 suspend fun handleGroupNameInput(update: ProcessedUpdate, user: User, bot: TelegramBot) {
     val chatId = update.origin.message?.chat?.id ?: user.id
@@ -107,7 +108,7 @@ suspend fun handleGroupNameInput(update: ProcessedUpdate, user: User, bot: Teleg
     displaySearchMenu(chatId, bot)
 }
 
-@Guard(BotStartedGuard::class)
+@Guard(InputHandlerGuard::class)
 @InputHandler([UserSearchState.ResultSelection])
 suspend fun handleResultSelection(update: ProcessedUpdate, user: User, bot: TelegramBot) {
     val input = update.text.trim()
